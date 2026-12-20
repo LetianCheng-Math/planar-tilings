@@ -1,0 +1,69 @@
+\section{A rational horizontal grid}\label{sec:rational}
+We now sharpen the existence assertion of Theorem~\ref{thm:main}. These arguments apply to the replacement tiling and do not require any rationality assumption on the given tile.
+
+\begin{theorem}\label{thm:gridnew}
+In suitable linear coordinates, there is a tiling with finitely many disjoint regions $U_i\times\R$, where $U_i$ is invariant by $1$. On region $i$ the centers have the form
+\begin{equation}\label{eq:form}
+ (a+n,\ b+m+\alpha_i(a+n)),\qquad (a,b)\in A_i,\quad m,n\in\Z .
+\end{equation}
+Here $A_i$ is a finite subset of $\T^2$ with representatives in $[0,1)^2$. For a tile without a fully periodic tiling, one can require
+\[
+ A_i\subset (M^{-1}\Z/\Z)\times (Q^{-1}\Z/\Z)
+\]
+with the same positive integers $M,Q$ for every $i$. No rationality of the shears $\alpha_i$ is asserted.
+\end{theorem}
+
+\begin{proof}
+By Section~\ref{sec:finish} we can take one common vertical period. We can also take the horizontal components of the second periods to be equal and positive, by taking multiples. Scaling makes both lengths one, giving \eqref{eq:form}. The horizontal masks have period one. A single region already gives full periodicity, so assume that each mask is proper and has positive measure on $\T$.
+
+For $i$ put
+\[
+ G_i(x,y)=\sum_{n,m\in\Z}F(x+n,y+m+\alpha_i(x+n)),
+ \qquad a(x)=\int_\T G_i(x,y)\dd y .
+\]
+The function $a$ is independent of $i$ and is the periodization of $f$. In the coordinates of the sheared torus, the identities are
+\begin{equation}\label{eq:mask}
+ G_i*\mu_{A_i}=\ind_{U_i},\qquad
+ a*n_i=\ind_{U_i},\qquad n_i=\sum_{(u,v)\in A_i}\delta_u.
+\end{equation}
+In particular $G_i$ is zero or one almost everywhere. In this section we use torus convolution with counting measures, and normalized Haar measure for integrals of functions.
+
+\textbf{Dilation with a vertical invariant target.}
+For a finite point list $A$ write $[q]A$ for the list of its $q$-multiples, retaining multiplicities. For every $q$ whose prime factors exceed $|A_i|$,
+\begin{equation}\label{eq:dilmask}
+ G_i*\mu_{[q]A_i}\quad\text{is independent of }y.
+\end{equation}
+Indeed, for a prime $l>|A_i|$ and a list $D$ already having this property, the integral group ring gives
+\[
+ G_i*\mu_{[l]D}\equiv (G_i*\mu_D)*\mu_D^{*(l-1)}\pmod l .
+\]
+The right side is independent of $y$. The left side is integer-valued between $0$ and $|A_i|<l$. Its residue therefore determines it, proving the iteration. The argument only asserts vertical invariance at this stage.
+
+\textbf{Separating rational classes inside a piece.}
+Group the first coordinates $u$ of one $A_i$ according to differences in $\Q/\Z$. In real lifts write every coordinate of every point, vertical ones included, as a rational plus an integer linear combination of $\gamma_1,\ldots,\gamma_s$, where $1,\gamma_1,\ldots,\gamma_s$ are independent over $\Q$. This follows by a basis choice and clearing denominators. In particular write $u=u^0+k_u\cdot\gamma$. Two first coordinates are in the same class exactly when their $k_u$ agree.
+
+Choose $L$ divisible by the rational denominators and by all primes up to $|A_i|$. Dilation by $1+Ln$, $n\ge0$, fixes the rational parts and replaces $\gamma$ by $(1+Ln)\gamma$. These points are dense in $\T^s$ by Kronecker's theorem. Translation is continuous in $L^1$, so vertical invariance in \eqref{eq:dilmask} persists for every replacement of $\gamma$. The resulting functions are integer-valued because they are sums of translates of $G_i$.
+
+For each class $j$ let $h_j$ be its contribution to $a*n_i$, and let $k_j$ be its coefficient vector. Choose an integer vector $w$ for which the integers $d_j=k_j\cdot w$ are distinct. If there is only one class the next claim is immediate. Replacing $\gamma$ by $\gamma+tw$ and integrating vertically gives
+\[
+ \sum_j h_j(x-d_jt)\in\Z
+ \qquad\text{for every }t\in\T\text{ and almost every }x.
+\]
+For a fixed index $j$ apply one translation difference on $\T^2$ along $(d_l,1)$ for every $l\ne j$, with independently chosen real steps. All other summands disappear. Since multiplication by $d_l-d_j\ne0$ maps the circle onto itself, all iterated differences of order one less than the number of classes of $h_j\bmod 1$ vanish, for every choice of increments, almost everywhere.
+
+For clarity, a measurable circle-valued function on $\T$ with this property is affine modulo one. If all first differences vanish it is constant by Fubini. Inductively every first difference has the form $k(t)x+c(t)$ with $k(t)\in\Z$. The function of $x$ obtained by exponentiation varies continuously in $L^2$ as the increment $t$ varies. Distinct frequencies are orthogonal, so connectedness makes $k(t)$ constant, necessarily zero at $t=0$. The remaining constants give a continuous character in $t$ by the difference identity. Removing this character leaves an invariant function. This proves the assertion.
+
+By \eqref{eq:mask}, $0\le h_j\le1$ and $h_j$ vanishes on a set of positive measure. An affine function modulo one vanishing on such a set is zero modulo one. Thus the $h_j$ are indicators of disjoint submasks. Their original tiles cover the corresponding vertical strips separately. Indeed on any other submask their nonnegative contribution has zero vertical integral, and on their own it must supply the whole tiling. Split each piece accordingly.
+
+\textbf{Joining the rational classes across the pieces.}
+Group all first coordinates by differences in $\Q/\Z$ again, now across the entire tiling. No piece just obtained is cut by this grouping. Write the resulting horizontal counting measures as $n^{(j)}$, each on a grid $\theta_j+M^{-1}\Z/\Z$ for a common $M$, with $\theta_j-\theta_l$ irrational for $j\ne l$. Each $a*n^{(j)}$ is an indicator, and their sum is one.
+
+For $k=r+Mt$, $0\le r<M$, the Fourier coefficient of the total horizontal measure equals
+\[
+ \sum_j c_{j,r}\exp(-2\pi i Mt\theta_j),
+ \qquad c_{j,r}=\widehat n^{(j)}(r).
+\]
+If any coefficient is nonzero this expression vanishes for only finitely many $t\in\Z$. Indeed the Skolem--Mahler--Lech theorem \cite{Lech}, applied in both directions, would otherwise give an infinite arithmetic progression of zeros. A Vandermonde matrix on that progression is nonsingular by the irrational differences. Hence on this residue $\widehat a(k)$ vanishes except at finitely many sites, by the total tiling equation. On the other residues all individual $\widehat n^{(j)}(k)$ vanish. It follows that every $a*n^{(j)}$ is a trigonometric polynomial. A continuous indicator on the circle is constant. Each class has positive integral, so there is just one class.
+
+Translate all centers horizontally by the same amount to put their first coordinates in $M^{-1}\Z/\Z$, adjusting their sheared coordinates accordingly. Now use \eqref{eq:dilmask} and the same density argument within each piece, with $L$ also divisible by $M$. The first coordinates stay fixed. Replace the independent parameters in the vertical coordinates by zero. The vertical integral remains the prescribed mask, so vertical invariance gives the original mask exactly. Coincident points would violate level one. The new second coordinates are rational, and taking a common denominator completes the proof.
+\end{proof}

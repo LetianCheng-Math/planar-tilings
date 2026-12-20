@@ -1,0 +1,48 @@
+\section{Information from the vertical sections}\label{sec:pair}
+We give another sufficient condition that has no restriction on the number of prime divisors. Return to the rational representation in Theorem~\ref{thm:gridnew}. We may assume distinct pieces have irrational shear differences. Indeed if two shears differ by a rational number, use a larger common horizontal period $N$ clearing all such denominators, and take a single shear $\alpha$ in each rational class. In the coordinates rescaled horizontally by $1/N$, the new shear is $N\alpha$. An old point $(a,b)$ gives the $N$ representatives
+\[
+ \left((a+l)/N,\ b+(\alpha_i-\alpha)(a+l)\right)\bmod1,\qquad 0\le l<N.
+\]
+The omitted vertical displacements are integral. Thus the rational grids persist, possibly with new denominators $M,Q$.
+
+Let $K=(\Z/M\Z)\times(\Z/Q\Z)$ and identify the rational points of each $A_i$ with elements of $K$. Write $B=\sum_i|A_i|$. For $0\le z<1/M$ and $w\in\T$ define a binary vector on $K$ by
+\[
+ X_i(w)(s,v)=G_i(z+s/M,w+v/Q-\alpha_i z).
+\]
+Here $z$ is suppressed. For almost every $z$ all the following relations hold for almost every $w$. The vectors have common mean over $w$, namely $m(s,v)=a_z(s)$, and
+\begin{equation}\label{eq:table}
+ X_i(w)*\ind_{A_i}=L_i,\qquad L_i(s,v)=\ind_{S_z+C_i}(s).
+\end{equation}
+In particular $|X_i(w)|=|K|/B$ where the bars denote the number of ones. Indeed summing \eqref{eq:table} gives a constant size, and the common mean has that size by \eqref{eq:finitesum}.
+
+For a fixed $i$ this gives a finite test for a tiling in its shear frame with the specified grid and unit periods. Form the list of supports of $X_i(w)$ occurring on sets of positive $(z,w)$ measure. A set $D\subset K$ of size $B$ gives such a tiling precisely if no nonzero difference in $D$ occurs in any one support on this list. Necessity follows from disjointness. Conversely the size identity upgrades disjointness to coverage for each support. Undoing the changes of variables proves the tiling identity almost everywhere. The test is finite once the list is given. It does not bound the complexity of obtaining this list from a measurable tile.
+
+\begin{lemma}\label{lem:integer}
+For almost every fixed $z$, let $E_i$ be the real affine hull of the essential values of $X_i(w)$. For any two different pieces,
+\[
+ E_i\cap E_j\cap\Z^K\ne\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+Fix such a $z$. For a coordinate $(s,v)$ the formula for $X_i$ sums terms
+\[
+ \sum_{l\in\Z} F\left(z+s/M+n,w+v/Q+l+\alpha_i(s/M+n)\right)
+\]
+over finitely many relevant integers $n$. The sum in $l$ is an integer-valued bounded periodic function of $w$. Replacing $i$ by $j$ translates each term by $(s+Mn)\theta$ with $\theta=(\alpha_j-\alpha_i)/M$ irrational. For $Th(w)=h(w+\theta)$ each difference $1-T^k$ factors through $1-T$ with integral Laurent polynomial quotient, also for negative $k$. Hence
+\[
+ X_i-X_j=(1-T)Z
+\]
+for a bounded measurable integer vector $Z$.
+
+Each $E_i$ is given by a system of integer linear equations $D_i X=b_i$, since its defining points are integer vectors. Stack the systems for $i,j$ as $D X=b$. Then $D X_i=b+(1-T)W$ with $W$ integer-valued and bounded. Apply integral unimodular row and column operations giving Smith normal form. At a zero row the transformed constant is zero by integration. At any positive diagonal entry $d$ the transformed constant $c$ satisfies $c+(1-T)h=0\bmod d$ for an integer-valued $h$. Iterating $d$ times makes $h\bmod d$ invariant under $T^d$. This rotation is ergodic, so the residue is constant almost everywhere and $d\mid c$. The Smith system therefore has an integer solution. Undoing the column operations proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:two-values}
+If for some fixed $i$, for almost every $z$, the vector $X_i(w)$ takes at most two essential values as $w$ varies, the tile admits a fully periodic tiling.
+\end{theorem}
+\begin{proof}
+At a given $z$, if there is just one value, it equals $m$ and satisfies every equation in \eqref{eq:table} with the corresponding $A_j,L_j$. Otherwise $m$ is an interior point of the segment between two distinct binary vectors, so $m$ is not integral. For every $j\ne i$, $E_j$ contains $m$ and, by Lemma~\ref{lem:integer}, a distinct point on the affine line $E_i$. Hence $E_i\subset E_j$. The affine equations for $j$ hold on $E_j$ and thus on all values used by $i$. Summing over $j$ shows that $D=\bigcup_j A_j$ works in the shear frame of $i$. The sets are disjoint by their horizontal supports. The two periods in normalized coordinates are $(0,1)$ and $(1,\alpha_i)$.
+\end{proof}
+
+\subsection{The unresolved step}
+An integer point of two affine hulls can have negative entries. Also, when $E_i$ has dimension at least two, two common points need not give inclusion. The proof supplies neither a general grid complement $D$ nor a counterexample to periodicity. Nonexistence of a complement on a fixed grid would still leave other grids and periods to consider.

@@ -1,0 +1,79 @@
+\section{A cyclic grid of order \texorpdfstring{$p^a q$}{p to a times q}}\label{sec:two}
+Use the coordinates
+\[
+ H=X\times Y,\qquad X=\Z/p^a\Z,\qquad Y=\Z/q\Z
+\]
+with $p,q$ distinct primes and $a\ge1$. Write a point as $(t,y)$, and write $x=t\bmod p$. The first $j$ digits of $t$ mean its residue modulo $p^j$, starting with the least significant digit. In this section $y$ is a horizontal residue, unrelated to height in the plane.
+
+\begin{proposition}\label{prop:pq}
+Suppose the occupied columns $C$ in a retained block system as in Section~\ref{sec:alignment} generate $H$ by their differences, and the union of the sets $S-S$ over all its restricted supports generates $H$. Then there is a doubly periodic replacement on the retained target.
+\end{proposition}
+
+\subsection{Two finite Fourier facts}
+Normalize the integer multiplicities $n$ on $C$ to a probability $\nu$. For each occurring support $S$ choose one corresponding restriction of $a_z$ and normalize it to a probability $\sigma$. These probabilities satisfy
+\begin{equation}\label{eq:uniform}
+ \nu*\sigma=\text{uniform probability on }H .
+\end{equation}
+Their supports are exactly $C$ and $S$. Statements about support use all occurring patterns, including patterns coming from different blocks.
+
+For a mass distribution $\eta$ on $H$, call digit $j$ balanced if above each prefix of length $j-1$ its $p$ children have equal mass, summing over $Y$. Say it is balanced separately if this holds for each $y$. A zero node counts as balanced. At each prefix of length $j-1$ form a matrix of masses with rows the next digit $h$ and columns $y\in Y$.
+
+\begin{enumerate}
+\item Balance at $j$ is equivalent to vanishing of the Fourier transform at all characters of order $p^j$ on $X$ with trivial $Y$ character.
+\item Vanishing at all characters of order $p^j q$ is equivalent to every such matrix being additive, meaning its entries have the form $b_h+d_y$. If the digit is also balanced, the rows are identical, giving separate balance.
+\end{enumerate}
+Indeed the characters of order $p^j$ span the orthogonal complement, among functions of the first $j$ digits, of functions of the first $j-1$. This is exactly the sum of the zero-sum child spaces at individual prefixes. Tensoring these spaces with the zero-sum space on $Y$ gives the second assertion by taking all rectangular differences. A nonnegative additive matrix can be written with both summands nonnegative by subtracting the minimum of $b$ and adding it to $d$.
+
+For either order, rationality of $\nu$ makes its Fourier values there either all zero or all nonzero by Galois conjugacy. In the latter case \eqref{eq:uniform} forces simultaneous vanishing for every $\sigma$. We will also use this dichotomy on $Y$ alone and on the two coordinates of $(x,y)$ separately.
+
+Two positions of $C$ with the same difference order as a pair in some $S$ have the same color. In these coordinates the order of a nonzero difference records the first differing digit of $t$ (or equality of $t$) and whether $y$ changes. This is exactly the restriction from Lemma~\ref{lem:units}.
+
+\subsection{A support varying in both leading coordinates}
+Suppose some support contains two points differing in both $x$ and $y$. If any support has two points differing in $x$ alone at this level, every pair of centers with distinct $x$ is monochromatic. Since at least two $x$ occur, there is one color and we are done. Otherwise each support has at most one $x$ for each $y$.
+
+The $(x,y)$ mass matrix of the indicated support cannot be additive. Its nonzero columns have a single positive entry and at least two rows are occupied. Consequently the $(x,y)$ matrix of $\nu$ is additive. At least one of its marginals is uniform. Otherwise the two prime Fourier tests would force both marginals of the indicated support to be uniform, although each of the $q$ equal masses would be assigned to a single one of $p$ rows. This would give $p\mid q$.
+
+An additive matrix with a uniform marginal is constant in the corresponding coordinate. Its support is thus a rectangle with at least two rows and two columns. Join two cells if both coordinates differ. This graph is connected unless the rectangle is two by two. Indeed two cells in the same row have a common neighbor if there is a third column. With just two columns and at least three rows, a path of length three using the other rows suffices. The argument for columns is symmetric. An edge joins every center in one cell to every center in the other, so connectivity gives a single color.
+
+For a two by two rectangle, one prime equals two. If $q=2<p$, nonuniformity in $x$ forces the indicated support to project onto all $p$ rows, impossible. Thus $p=2<q$. The indicated support has uniform $Y$ marginal, and some two different $y$ occur at the same $x$. If there is more than one color, the two diagonals of the center rectangle have distinct colors.
+
+Choose the two different $y$ just found in the support, and choose the two different $y$ of one row of the center rectangle. In each pair we can arrange equality of $t$ within the pair. Start with equality of the first digit and proceed through $j=2,\ldots,a$. If the matrices of $\nu$ at this digit are additive, a missing $y$ column in every matrix makes all rows identical. If they are not all additive, the matrices of the indicated $\sigma$ are additive. Each prefix in that support also misses a $y$, since both first digits occur and no $y$ uses both. So in at least one pair all children are available for each of its two $y$ values, conditional on the prefix chosen so far. In the other pair, choose arbitrary occupied children. If these differ, choose different children in the flexible pair as well. This would match the two difference orders, contradicting the colors of the center pair. Hence one can continue with equal children within each pair. At the end both differences have order $q$, the same contradiction. This handles the case of variation in both leading coordinates.
+
+\subsection{Supports on coordinate lines}
+Suppose now that no support contains a pair differing in both $x$ and $y$. Each support is contained in a line of constant $x$ or a line of constant $y$ in these leading coordinates. Both kinds of variation must occur by generation. Fix a support varying in $x$ at constant $y$. Its convolution equation on $Y$ makes $\nu$ uniform on $Y$ in marginal. A support varying in $y$ at constant $x$ likewise gives uniformity of $\nu$ on the first digit.
+
+Let $P$ be the set of digits $j$ where some support contains two points of equal $y$ first differing at digit $j$. In particular $1\in P$. Let $R$ be the corresponding set for pairs of distinct $y$. Put $\infty\in R$ if such a pair has identical $t$. Thus $R$ is nonempty, $1\notin R$, and $r=\max R$ is defined. For $2\le j\le a$ we have the following rules.
+\begin{enumerate}
+\item If $j\notin P$, $\nu$ is balanced separately at $j$. In fact the fixed support varying in $x$ at constant $y$ uses at most one child of every prefix at this digit. It fails both the balance test and the additive matrix test. Thus $\nu$ passes both.
+\item If $j<r$ and $j\notin R$, $\nu$ is balanced at $j$. A pair witnessing $r$ lies in the same child, with different $y$. No other child of this prefix in that support can be occupied, by $j\notin R$. This rules out balance for that $\sigma$.
+\end{enumerate}
+
+\textbf{The case with a balanced digit or exact equality.}
+Suppose $\infty\in R$ or some finite $j\in R$ is balanced for $\nu$. Let $k$ be the first such digit, allowing $k=\infty$. We give a refinement argument on the mass of the centers. It only tests their colors and does not alter the physical tiling.
+
+Start with the $p$ first-digit nodes of mass $1/p$ each. Each current node is a prefix with its original positive entries scaled by a common factor. We may freeze a node once it is known to have a single color. At each step the following properties hold.
+\begin{itemize}
+\item Each node, frozen or active, has mass $1/p^d$ for some $d\ge1$. The total mass at each $y$ remains $1/q$.
+\item Different nodes first diverge at a digit in $P$. Hence centers at the same $y$ in different nodes have the same color.
+\end{itemize}
+Every node has at least one $y$ that is also present in another node. Otherwise its mass would be an integer multiple of $1/q$, impossible. All its centers over such a $y$ therefore have the same color.
+
+Process the finite digits $2\le j<k$ in order, up to $a$. If $j\in R$, it is unbalanced for $\nu$, so $j\in P$ by rule 1. At a node with two or more occupied children all pairs across children have the same color, whether or not $y$ changes. Freeze this node. At a node with only one child continue to that child. If $j\notin R$, rule 2 gives balance. For $j\in P$ split the node into all its children. Otherwise keep any one child and multiply its weights by $p$, preserving every $y$ total by rule 1. All operations preserve the stated properties.
+
+If $k=\infty$, centers in each final active node have identical $t$, and the order $q$ exclusion makes the node monochromatic. For finite $k$ each active node has all $p$ children by balance. If $k\in P$, all pairs across children agree in color. If $k\notin P$, take a shared $y$ as above. It occurs in every child by separate balance. Every center of another $y$ matches its color by comparison with a different child, since $k\in R$. This again gives one color per node.
+
+In this final list a color has mass both in $\Z[1/p]$, by the node masses, and in $q^{-1}\Z$, by the $Y$ marginal and agreement between nodes. Thus there is only one color. This also proves the assertion for the original list. Indeed some $y$ initially meets two first-digit nodes, and its color is forced in all choices since the $y$ totals within each initial node are preserved. Each original center can survive by following its own children whenever there is a choice.
+
+\textbf{The case with no balanced digit in $R$.}
+Here $r$ is finite and $\nu$ is unbalanced at every $j\in R$. Thus every $\sigma$ is balanced at each such digit. In any support, conditional on any occupied prefix, the distribution of $y$ has entries in $\Z[1/p]$. To see this, work backwards from full prefixes, where $y$ is unique by $\infty\notin R$. At a prefix with more than one $y$ and more than one child, two points of different $y$ can be chosen in different children. The next digit then belongs to $R$, so the distribution is the average of the $p$ child distributions. The other prefixes pose no difficulty.
+
+Choose a support varying in $y$. Its $Y$ marginal cannot be uniform since $1/q\notin\Z[1/p]$. As $x$ is fixed, its leading matrix is not additive. Thus the leading matrix of $\nu$ is additive and, by its two uniform marginals, uniform. Every $y$ occurs in every first-digit node. Since $1\in P$, all centers at any given $y$ have one color.
+
+For $2\le j<r$ with $j\notin R$ we strengthen rule 2 to separate balance. Use the prefix from rule 2 with a pair of distinct $y$ confined to one child. Its matrix cannot be additive, since this would force the sole occupied row to be constant across $Y$, violating the conditional distribution just proved. Hence $\nu$ has additive matrices at $j$ and balance, as required.
+
+Assume that there are at least two colors. Through digit $r$, every occupied prefix of centers continues to contain all $y$. Indeed at a digit outside $R$ this follows by separate balance. At a digit in $R$ we have $j\in P$ by rule 1. Two occupied children would make the parent monochromatic, impossible since it contains all $y$. Hence there is a unique child. In particular no two centers first differ in their $t$ coordinate at a digit of $R$.
+
+Now retain every column at one fixed $y=y_0$, with all its heights. For each $S$ their sumset with $S$ is disjoint from the contributions at other $y$. Equality would match a difference of two centers of distinct $y$ with a support difference of distinct $y$, excluded by the preceding paragraph and $\infty\notin R$. Thus the retained columns cover their full vertical target. In each block that target occupies $|H|/q$ horizontal positions by summing the original convolution identity and using the $1/q$ mass fraction. It projects injectively to $X$. Indeed equal $X$ outputs with different $Y$ outputs would again require a pair in $S$ of different $y$ whose first differing digit is also a first differing digit of two centers. Therefore it is a transversal of $Y$ in every block. Translating this one monochromatic portion by $\{0\}\times Y$ fills the whole target and preserves both periods. This proves Proposition~\ref{prop:pq}.\hfill$\square$
+
+\subsection{Scope}
+The effective order here is the order of the subgroup generated by the occupied horizontal differences. The construction gives no general bound on it. After the permitted reductions, a counterexample would require an order divisible by $p^2q^2$ or by $pqr$ for distinct primes. Thus $30$ is the smallest order left by this argument. This lower bound concerns a finite group in a representation, with no claim of a counterexample at that order.

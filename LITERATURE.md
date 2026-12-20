@@ -16,6 +16,14 @@ Search conducted on 20 December 2026. I did not find a public claim proving both
 - [Wang, A cubic tiling that is not weakly periodic](https://github.com/zianyan233/greenfeld-tao-non-weakly-periodic-tiling) treats the existence of individual non-weakly-periodic cube tilings in dimensions at least three. The present draft is planar.
 - [The axis-parallel formalization](https://github.com/jaumededios/Tiling) implements the corresponding polygonal results. The records for [MathNotSlop](https://github.com/alexlegeartis/MathNotSlop), [mathematical-research-notes](https://github.com/chuyangchen-math/mathematical-research-notes), [kiwi-math-slopdrop](https://github.com/aadrianvv/kiwi-math-slopdrop), and other multi-topic collections are included below. Some results about tiling cohomology, multiple tilings or one-dimensional quasicrystals use similar words.
 
+## Context for the revised sections
+
+[Fan and Kiss, Positive-definite weak tilings in cyclic groups](https://arxiv.org/abs/2612.15147) report a positive-definite weak tiling without an ordinary tiling at order 324,000, and an equivalence result for groups with two prime divisors. Their weak tiling is a condition on a set and a weight in a finite group. It differs from weak periodicity of a set of centers in the plane. In Sections 12–13 the slice weights can vary with the transverse position. The proof uses a single coloring of the centers across those slices, disjoint masks and dilation by units. It does not infer an ordinary tiling from an arbitrary weighted convolution.
+
+The rational-class argument in Section 11 uses the [Skolem–Mahler–Lech theorem](https://encyclopediaofmath.org/wiki/Skolem-Mahler-Lech_theorem) on each arithmetic progression separately. The integer compatibility argument in Section 14 uses Smith normal form and ergodicity of every nonzero power of an irrational circle rotation.
+
+A further web search on planar measurable tilings, periodicity and shears did not identify a resolution of the general planar question. The branch records below are the original search snapshots. They do not establish novelty for the new finite-group arguments.
+
 ## Search scope and limitations
 
 Public web searches included arXiv, Hexagon, GitHub, author pages, the paper identifier, and combinations of planar, measurable, weakly periodic, quasi-periodic, minimal tiling, translational tile and finite local complexity. The [15 public GitHub searches](literature/search.tsv) used repository, issue and code search. Up to the first 100 results were retrieved for each query. The broadest query was truncated. Code search alone cannot certify coverage of non-default branches.

@@ -29,12 +29,16 @@ nav = ['The result and the reduction','Independence under small translations',
        'Algebraic separation and scale clusters','Differential relations and tiling limits',
        'Local solutions and label changes','Normal displacements and crossings',
        'From local lines to global strips','A positive measure on the line',
-       'Dimension and tangent measures','Densities on subtori',
+       'Dimension and tangent measures','Flat subtori and densities',
        'From several spacings to one grid','Recurrent colors and auxiliary cuts',
-       'Integer relations for columns','Vertical means and the projection',
+       'Integer translation relations','Section systems and vertical means',
        'Persistence of columns','The lattice alternative',
        'Directional means and phases','Excluding three phases at level one',
-       'Periodic replacements','A common period and references']
+       'Periodic replacements','A common period and rational coordinates',
+       'Separating rational classes','Joining the classes on a circle',
+       'Units and subgroup reductions','Fourier tests on two prime factors',
+       'The first digits','Refining the horizontal prefixes',
+       'Vertical sections and affine constraints','Integer compatibility and references']
 highlight = HexColor('#00675E')
 ink = HexColor('#182F44')
 muted = HexColor('#506579')
@@ -76,7 +80,7 @@ with target.open('wb') as f:
 with fitz.open(target) as pdf:
     assert len(pdf.get_toc()) == len(nav)
     links = {x['uri'] for p in pdf for x in p.get_links() if 'uri' in x}
-    assert len(links) == 5 and all(a.startswith('https://') for a in links), links
+    assert len(links) == 6 and all(a.startswith('https://') for a in links), links
     print(sorted(links))
     with fitz.open(tmp/'paper.pdf') as plain:
         def destinations(page):

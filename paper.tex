@@ -39,7 +39,7 @@
 \allowdisplaybreaks[2]
 \begin{document}
 \color{ink}
-{\sffamily\bfseries\color{accent}\small RESEARCH DRAFT\quad / \quad 20 DECEMBER 2026}\par
+{\sffamily\bfseries\color{accent}\small REVISED RESEARCH DRAFT\quad / \quad 20 DECEMBER 2026}\par
 \vspace{6pt}
 {\sffamily\bfseries\fontsize{22}{26}\selectfont Weak periodicity of measurable\\ translational tilings of the plane\par}
 \vspace{4pt}
@@ -50,7 +50,7 @@
 {\color{accent}\hrule height 0.8pt}
 \vspace{5pt}
 \textbf{Abstract.}
-We propose an extension of the planar structure theorem of de Dios Pont, Greb\'ik, Greenfeld and Madrid to arbitrary bounded Lebesgue measurable tiles of positive area. Every topologically minimal tiling is a finite disjoint union of sets with nonzero periods. A possibly different tiling is a finite union of lattice translates with a common nonzero period. The proof uses independence of shrinking translations, a rigidity result for positive measures on the line, and a level-one obstruction to three irrational phases. The question of two common independent periods remains open.
+We propose an extension of the planar structure theorem of de Dios Pont, Greb\'ik, Greenfeld and Madrid to arbitrary bounded Lebesgue measurable tiles of positive area. Every topologically minimal tiling is a finite disjoint union of sets with nonzero periods. A possibly different tiling is a finite union of lattice translates with a common nonzero period. The proof uses independence of shrinking translations, a rigidity result for positive measures on the line, and a level-one obstruction to three irrational phases. We also obtain a rational horizontal grid and prove full periodicity when the effective horizontal grid order is a prime power or $p^a q$ for distinct primes $p,q$. A separate criterion uses the number of patterns seen in vertical sections.
 
 \section{The result and the reduction}\label{sec:statement}
 Write $F=\ind_\Omega$ for a bounded measurable tile in $\R^2$ of positive area and $\mu_A=\sum_{a\in A}\delta_a$. Throughout, tilings have level one. Thus
@@ -79,7 +79,7 @@ Suppose a minimal planar tiling fails to be FLC. In suitable linear coordinates 
 \]
 Join $b,b'\in B$ when $|(b+P)\cap(b'+P)|>0$. For every component $C$ the centers above $C$ tile $U_C\times\R$, where $U_C=\bigcup_{b\in C}(b+P)$. The sets $U_C$ partition the line up to null sets. Each component of centers is FLC.
 \end{proposition}
-Sections~\ref{sec:small}--\ref{sec:stripe} obtain parallel strips from sequences of tilings by controlling coincident translations at different scales. A strip here can have any measurable transverse section. Sections~\ref{sec:projection}--\ref{sec:grid} turn a positive weighted projection into a discrete grid. Sections~\ref{sec:cuts}--\ref{sec:periodproj} handle periodicity of the actual columns, including columns that could disappear in a limit. The last three sections treat the pieces and make their vertical periods commensurable.
+Sections~\ref{sec:small}--\ref{sec:stripe} obtain parallel strips from sequences of tilings by controlling coincident translations at different scales. A strip here can have any measurable transverse section. Sections~\ref{sec:projection}--\ref{sec:grid} turn a positive weighted projection into a discrete grid. Sections~\ref{sec:cuts}--\ref{sec:periodproj} handle periodicity of the actual columns, including columns that could disappear in a limit. Sections~\ref{sec:flc}--\ref{sec:finish} make the vertical periods commensurable. Sections~\ref{sec:rational}--\ref{sec:pair} prove a rationality result and two sufficient conditions for full periodicity.
 
 The auxiliary cut, the use of a minimal product of differences, and the directional phase analysis follow ideas of Chen \cite{Chen}. We include their proofs in the forms needed here. Chen proves the FLC existence assertion and treats certain special projections. Our proof of weak periodicity uses the incompatibility of a nonperiodic three-phase configuration with level one. The finite translation relation for the weighted projection uses Martin's counting argument \cite[Proposition 2.2]{Martin}. We give the argument with a convolution gap. No result about aperiodic tiles in higher dimensions is used.
 
@@ -92,5 +92,9 @@ All equalities between regions or their indicators are modulo null sets. The fun
 \input{columns}
 \input{lattice}
 \input{assembly}
+\input{shears}
+\input{alignment}
+\input{twoprimes}
+\input{vertical}
 \input{refs}
 \end{document}
