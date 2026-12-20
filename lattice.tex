@@ -1,0 +1,83 @@
+\section{The FLC pieces}\label{sec:flc}
+We work in two situations.
+\begin{enumerate}
+\item[(i)] $A$ is a minimal FLC tiling of the plane, with target $Y=\R^2$.
+\item[(ii)] $A$ is the FLC part above one infinite component $C$ of Proposition~\ref{prop:structure}, with target $Y=U_C\times\R$. Let $p$ be a common horizontal period of the projection and this component. The allowed translations are $G=p\Z\times\R$.
+\end{enumerate}
+In (i) let $G=\R^2$. In (ii) $A$ is minimal for $G$. In fact for an abelian group acting minimally on a compact space, a closed cocompact subgroup with compact representatives has minimal orbit closures. Take a subgroup-minimal compact subset. Its translates by the compact representatives cover the space by minimality. Apply this to the planar hull and $G$. Projection persistence makes restriction to the fixed component continuous on the $G$-orbit closure, since the columns lie on a fixed uniformly discrete grid. The image is thus minimal.
+
+In both cases $A$ is relatively dense in the plane, in (ii) because $Y$ is periodic of positive measure in each horizontal period and extends vertically. Lemmas~\ref{lem:cut} and~\ref{lem:product} in (i), and the triangular section system in (ii), give a product
+\begin{equation}\label{eq:diff}
+ \prod_{i=1}^r\Delta_{v_i}\mu_A=0,\qquad v_i\in G\setminus\{0\}.
+\end{equation}
+
+\subsection{The lattice alternative}
+We include the argument of \cite[Theorem B]{Chen} to specify the lattice in (ii). Minimize $r$ in \eqref{eq:diff}. If $r=1$, $A$ has a period. Otherwise put
+\[
+ X_i=\supp\left(\prod_{j\ne i}\Delta_{v_j}\mu_A\right),\qquad
+ E=\left\{\sum_{j\in J}v_j:J\subset\{1,\ldots,r\}\right\}.
+\]
+Each $X_i$ is nonempty, $v_i$-periodic and contained in the FLC set $A+E$. Each is relatively dense. Indeed, a nonzero coefficient is read from a finite pointed patch, and FLC turns sufficiently close returns into exact pointed returns after a common small translation. Such returns are relatively dense by minimality, also in (ii) since $G$ is cocompact. The small common recentering only changes the location of that coefficient by a bounded amount.
+
+No two $v_i$ are parallel. An irrational ratio would put two progressions with non-locally-finite differences in $A+E$. For a rational ratio replace both by a common multiple and remove the duplicate using boundedness as in Lemma~\ref{lem:vertical}. For $i\ne j$ put $L_{ij}=\Z v_i+\Z v_j$. The locally finite set $X_i-X_j$ is $L_{ij}$-periodic, hence consists of finitely many cosets. Fixing a point of $X_j$ gives the same containment for $X_i$. The analogous containment with $j$ replaced by $k$ puts $X_i$ in finitely many cosets of $L_{ij}\cap L_{ik}$. Relative density forces this intersection to have rank two. Thus $L=\sum_i\Z v_i$ is a lattice contained in $G$.
+
+Finally restrict \eqref{eq:diff} to an occupied coset of $L$. Choose a shortest annihilating subproduct on that coset. Omitting one factor with index $i$ gives a nonempty $v_i$-periodic support on the coset contained in $A+E$. Assign the coset to that $i$. The union of these supports for a fixed $i$, differenced with $X_j$ for any $j\ne i$, is again locally finite and $L_{ij}$-periodic. Only finitely many cosets of $L$ can therefore be assigned to each $i$. This proves
+\begin{equation}\label{eq:sites}
+ A\subset \bigcup_{\ell=1}^s (a_\ell+L)
+\end{equation}
+with distinct cosets. Use a lattice basis as coordinates, so $L=\Z^2$. Write $b_\ell(x)=\ind_A(a_\ell+x)$ on $\Z^2$. The directions $v_i$ are integer multiples of primitive integer vectors $w_i$. Every translate by $L$ preserves the target $Y$.
+
+\section{Ruling out three phases at level one}\label{sec:binary}
+We give the directional reduction, following \cite[Section 4]{Chen} with the level-one argument below. The reduction by itself allows a three-phase term. The fact that all sites carry translates of a single bounded tile will exclude it.
+
+\begin{lemma}\label{lem:phases}
+There is a common shift limit of the arrays $b_\ell$ by lattice vectors and a positive integer $q$ such that on every residue $x_0+q\Z^2$ each limiting array, as a function of $z$ with $x=x_0+qz$, is of one of the following forms.
+\begin{enumerate}
+\item It is constant or is binary and periodic along one of the $w_i$.
+\item It equals
+\begin{equation}\label{eq:triangle}
+ -1+\sum_{i\in I}\{\alpha_i(w_i\wedge z)+\beta_i\},\qquad |I|=3,
+\end{equation}
+where $w\wedge z$ denotes the determinant, $\alpha_i$ is irrational and $\beta_i\notin\Q+\Q\alpha_i$.
+\end{enumerate}
+All the limits are taken simultaneously for all cosets, and the limiting configuration still tiles $Y$.
+\end{lemma}
+\begin{proof}
+\textbf{Directional means.}
+Choose $q_0$ with $q_0w_i$ a multiple of $v_i$ for all $i$. Apply translation-invariant means $E_i$ on the orbits of $q_0w_i$ to each array $b$. Expanding $\prod(1-E_i)b=0$ in a fixed order gives
+\[
+ b=c+\sum_i h_i,\qquad 0\le h_i=E_i b\le1.
+\]
+The terms in $c$ are invariant under two independent periods and hence have a common square period. The product identity follows by iterated means of the vanishing products of ordinary differences. Each mean commutes with translations.
+
+Take $p_0$ a multiple of $q_0$ and of the square periods, and $p_1$ with $p_1\Z^2\subset\Z p_0w_i+\Z p_0w_j$ for every distinct pair. On any $p_1$ residue, $h_i(x_0+p_1z)$ depends only on $m=w_i\wedge z$. Choose $u_i\in\Z^2$ with $w_i\wedge u_i=1$. For each $j\ne i$ a multiple of $p_0w_j$ agrees with $p_1u_i$ modulo $\Z p_0w_i$. Applying differences by these $r-1$ shifts to $b$ kills $c$ and all $h_j$ except $h_i$. On $h_i$ the result is the $(r-1)$st ordinary difference in $m$, hence integer-valued. By bilateral Newton interpolation, $h_i$ modulo one is a polynomial in $m$ of degree at most $r-2$.
+
+Refine to a common multiple $p_2$ of $p_1$ so that each such polynomial modulo one is constant or has irrational leading coefficient. Indeed in each ordinary power expansion a progression with step divisible by the denominators of all rational coefficients of positive degree makes those terms constant modulo one. The highest irrational term, if present, keeps an irrational leading coefficient.
+
+\textbf{A common limit.}
+Take an invariant probability on the compact orbit closure of the tuple of all arrays and their $c,h_i$ under $p_2\Z^2$, using averages on growing squares. The identities persist by pointwise convergence. The binary arrays still tile $Y$ because each fixed bounded window uses only finitely many sites. The phases persist modulo one, by taking limits of the lower coefficients in the circle while the leading coefficient stays fixed. A constant phase is constant as a real entry unless its value modulo one is zero, when the entry is binary.
+
+Choose $p_3$ with $p_3\Z^2\subset\Z p_2w_i+\Z p_2w_j$ for every pair. On a $p_3$ residue, almost surely any varying binary $h_i$ equals $b$. To prove this take $x-y\in p_3\Z^2$ and the event $h_i(x)=1,h_i(y)=0$. It is invariant under $p_2w_i$. On it, the averages of $b(x+np_2w_i)-b(y+np_2w_i)$ for $0\le n<N$ tend to one. For $j\ne i$, writing $x-y=a p_2w_i+b' p_2w_j$ makes the averages of $h_j$ differ by at most $2|a|/N$. The constants cancel. Integrating on the event proves equality to one already at $n=0$ almost surely, since the difference is at most one. Interchange points and use all countably many comparisons.
+
+\textbf{Variances.}
+On each residue the nonconstant polynomial phases are equidistributed individually and in pairs modulo one on growing integer squares, by Weyl's polynomial theorem. For any nontrivial integer combination of two, the highest noncanceled degree has an irrational coefficient. In equal degree the two powers of nonparallel rational linear forms are linearly independent over $\Q$, so rationality of every top coefficient would contradict irrationality by a nonsingular rational minor. Integral phase values have density zero. Thus the real entries have limiting means $1/2$, variances $1/12$, and pairwise covariances zero.
+
+If a varying binary entry is present, every varying binary entry equals $b$. Two such entries would make $b$ periodic along both directions there. Refine once more to a deterministic $q$ with $q\Z^2\subset\Z p_3w_i+\Z p_3w_j$ for all pairs, so on a final residue at most one binary entry varies. If one varies, it equals $b$ and the remaining sum is constant, excluding all varying polynomial phases by the variance computation. Otherwise if $k$ nonconstant polynomial phases remain, the variance of $b$ is $k/12\le1/4$. Neither one nor two can sum to a constant modulo one by equidistribution. Thus $k=0$ or $3$. For three the mean of the binary array is $1/2$, so its real constant is $-1$.
+
+The sum of the three phase polynomials is constant modulo one, so every coefficient of positive degree in the sum is rational by finite differences. In degree $d\ge2$ the $d$th powers of up to three pairwise nonparallel linear forms in two variables are independent. Take two as coordinates and compare a mixed term of the third. Thus the highest degree cannot exceed one, again by rational linear algebra. For the surviving linear phases, translation by $qu_i$ rotates the intercept by the fixed irrational slope. The distribution of that intercept has no atoms by invariance. Almost surely all required intercepts avoid $\Q+\Q\alpha_i$ modulo one. Choose a single realization on which all these conclusions hold. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:no-triangle}
+The second case of Lemma~\ref{lem:phases} does not occur.
+\end{proposition}
+\begin{proof}
+Use the limiting comb. Call a site $a$ in the cosets of \eqref{eq:sites} active if $B_a(z)=\ind_A(a+qz)$ in this limit is not identically zero. For each $z$, the sites with $B_a(z)=1$ tile the same $Y$ after translating the configuration back by $qz$. Thus two active sites whose candidate tiles overlap in positive area have disjoint sets of ones. An active tile is contained in $Y$ up to null sets.
+
+For a site of type \eqref{eq:triangle}, the mean on the plane is $1/2$. On every full lattice line $z_0+\Z u$, $u\ne0$, its mean is strictly between zero and one. If all three slopes along that line are nonzero, each fractional part has mean $1/2$. If one is zero, the other two have mean $1/2$ and the remaining fixed fractional part lies strictly between zero and one by the intercept condition. In particular this array has no nonzero period.
+
+Fix such a site $a$. Every active site overlapping it must also be of this type, since a nonempty periodic array contains a full line of ones. On any intersection with a second active site $b$ of positive area, a third active site cannot meet both on a common positive-area subset. Three pairwise disjoint sets of ones of mean $1/2$ are impossible. Coverage for every $z$ on that intersection now implies $B_b=1-B_a$ identically. In particular every neighbor is complementary. The candidate sites are countable, so pairwise null intersections introduce no exception in this argument.
+
+Consider the connected component of $a$ in the graph of active sites with edges given by positive-area overlap. All its arrays are $B_a$ or $1-B_a$. Two distinct vertices in the same $q\Z^2$ coset would give a period of $B_a$, possibly after doubling the displacement if a translate were complementary. Thus this component is finite by \eqref{eq:sites}.
+
+For every $z$ the occupied sites in this finite component tile the same union of its candidate tiles. Indeed the union lies in $Y$ and every outside active tile has null intersection with it. Choose two $z$ with different values at $a$. This gives two different finite sets with identical convolutions by $F$. Their finite signed difference has an exponential polynomial Fourier transform vanishing near zero since $\widehat F(0)>0$. It must be zero, a contradiction.
+\end{proof}

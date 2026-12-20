@@ -1,0 +1,16 @@
+kind	query	observed_utc	reported	returned	incomplete
+code	"periodic tiling" "plane" "measurable" in:file	Sun, 20 Dec 2026 12:45:05 GMT	447	100	False
+code	"periodic tiling" "measurable" "Greenfeld" extension:tex in:file	Sun, 20 Dec 2026 12:45:06 GMT	7	7	False
+repositories	"periodic tiling" "plane" "Greenfeld" in:readme is:public	Sun, 20 Dec 2026 12:45:07 GMT	4	4	False
+code	"weakly periodic" "tiling" "measurable" in:file	Sun, 20 Dec 2026 12:45:08 GMT	14	14	False
+issues	"periodic tiling" "tiling" "plane" Greenfeld is:public	Sun, 20 Dec 2026 12:45:08 GMT	6	6	False
+code	"2610.15785" "tilings" in:file	Sun, 20 Dec 2026 12:45:09 GMT	7	7	False
+repositories	"weakly periodic" "tiling" "Greenfeld" in:readme is:public	Sun, 20 Dec 2026 12:45:09 GMT	3	3	False
+code	"weakly periodic" "Greenfeld" "tilings" extension:lean in:file	Sun, 20 Dec 2026 12:45:10 GMT	6	6	False
+repositories	"translational tilings" "plane" in:readme is:public	Sun, 20 Dec 2026 12:45:11 GMT	11	11	False
+issues	"quasi-periodic" "translational tilings" plane is:public	Sun, 20 Dec 2026 12:45:11 GMT	0	0	False
+repositories	"tiling conjecture" "Tao" in:readme is:public	Sun, 20 Dec 2026 12:45:12 GMT	4	4	False
+code	"planar" "tiling" "PTC" "Greenfeld" in:file	Sun, 20 Dec 2026 12:45:13 GMT	32	32	False
+code	"periodic tiling" "2211.15847" "plane" in:file	Sun, 20 Dec 2026 12:45:13 GMT	29	29	False
+repositories	"periodic tiling" "R^2" in:readme is:public	Sun, 20 Dec 2026 12:45:14 GMT	14	14	False
+code	"tilings" "tectonic plates" "Greenfeld" in:file	Sun, 20 Dec 2026 12:45:15 GMT	0	0	False

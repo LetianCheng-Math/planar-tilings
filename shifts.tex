@@ -1,0 +1,68 @@
+\section{Independence under small translations}\label{sec:small}
+Use $\tau_d g(x)=g(x-d)$ and $D=(\partial_1,\ldots,\partial_k)$. We work with germs of complex distributions at an interior point, in dimensions $k=1,2$. A finite list has a ball about the point on which every polynomial differential relation between its germs holds. Indeed the module of relations is finitely generated over the Noetherian ring $R=\C[z_1,\ldots,z_k]$, and one can shrink for its generators.
+
+We use two coefficient rings $S$. One is $R$. The other, for $k=2$, is $R/(H)$ with $H$ irreducible of degree at least two. In the latter case all germs under consideration in the next lemma are killed by $H(D)$. For coefficients of degree at most $L$ in $S$ fix a basis of the image of $R_{\le L}$, and polynomial representatives. Use the maximum norm of the coordinates. All norms and all changes of representatives used below in fixed degree are harmless.
+
+\begin{lemma}\label{lem:indep}
+Suppose $g_1,\ldots,g_h$ are independent over $S$, meaning that
+$\sum_j A_j(D)g_j=0$ as germs implies all $A_j=0$ in $S$.
+For each $n$ let $d_{1,n},\ldots,d_{m,n}$ be distinct vectors tending to zero. Suppose the degrees of $A_{ij,n}\in S$ are uniformly bounded and
+\[
+ \sum_{i,j}\tau_{d_{i,n}}A_{ij,n}(D)g_j=0
+\]
+on a fixed neighborhood for all $n$. Then all coefficients vanish for all sufficiently large $n$.
+\end{lemma}
+
+\subsection{A quantitative algebraic observation}
+For $l\ge2$, points $u_i$ in a bounded set with mutual distances at least $\delta\in(0,1)$, and coefficients $A_i$ of degree at most $L$, consider the formal expression
+\[
+ \sum_{i=1}^l A_i(z)\exp(-u_i\cdot z).
+\]
+We measure its size by a fixed finite collection of analytic tests. In the quotient case use the irreducible complex curve $H=0$. For the free one-variable case use the affine line. In the free two-variable case use the graph $z_2=z_1^{L+2}$. Restriction to the graph is injective in degrees $\le L$ by separation of powers. In all three cases the chosen basis $B_1,\ldots,B_b$ restricts to independent rational functions on the curve, and any nonzero linear form without constant term restricts to a nonconstant function.
+
+Let $\partial$ be a nonzero rational derivation on the curve, for instance differentiation in a separating coordinate. Take the Wronskian matrix of the $lb$ functions
+$B_j(z)\exp(-u_i\cdot z)$, in orders $0,\ldots,lb-1$.
+Its determinant, after removing the exponential in each column, is rational in $z$ and polynomial in the $u_i$. It is nonzero as a rational function whenever the $u_i$ are distinct, even for complex parameters. Here are details. Exponentials of rational functions with pairwise nonconstant differences are independent over the function field. In a shortest dependence divide by one term and differentiate. By minimality each remaining coefficient $a$ would satisfy $da/a=-dg$ for a nonconstant rational difference $g$. On the smooth projective model $g$ has a pole, where $dg$ has order at least two while $da/a$ has at worst a simple pole. This is impossible. The columns therefore represent independent functions over $\C$. Their analytic Wronskian cannot vanish identically, as is seen by eliminating the germs to distinct initial orders in a regular local coordinate.
+
+Choose finitely many regular points of evaluation separating the finite-dimensional space of rational functions appearing as coefficients in this polynomial determinant. At these points the reduced determinants are polynomials in the parameters whose common complex zeros are contained in the union of pair diagonals. For each choice of one coordinate $a(i,j)$ per pair the polynomial
+\[
+ \prod_{i<j}(u_{i,a(i,j)}-u_{j,a(i,j)})
+\]
+vanishes on the common zero set. By Hilbert's Nullstellensatz a power belongs to the ideal of those determinants. Choosing a largest coordinate difference in each pair, and bounding the finitely many polynomial multipliers on the parameter box, gives a lower bound $c\delta^C$ for the largest absolute reduced determinant. At the fixed points the removed exponentials are bounded above and away from zero. All matrix entries are bounded. The adjugate formula now gives
+\begin{equation}\label{eq:wronskian}
+ \max_{z,\ 0\le r<lb}\left|\partial^r
+ \sum_i A_i(z)\exp(-u_i\cdot z)\right|
+ \ \ge\ c'\delta^C\max_i\|A_i\|.
+\end{equation}
+The maximum in $z$ uses only the chosen points. The constants do not depend on a Taylor truncation order.
+
+\subsection{Several scales}
+\begin{proof}[Proof of Lemma~\ref{lem:indep}]
+It suffices to rule out a subsequence normalized to $\max_{i,j}\|A_{ij,n}\|=1$. We prove a stronger assertion by induction on $m$. Write $\delta_n$ for the least pair distance. Even an error $o(\delta_n^K)$ for every fixed $K>0$, tested against each smooth compactly supported function on a fixed neighborhood, is impossible. For $m=1$ require just $o(1)$. This case follows by extracting a nonzero coefficient limit.
+
+For $m>1$ pass to limits of all ratios $\log |d_{i,n}-d_{j,n}|/\log\delta_n$ and fix a minimizing pair. Cluster indices for which this limit is positive. This is an equivalence relation by the triangle inequality. At least two indices merge. In each cluster the diameter is $O(\delta_n^\eta)$ for one common $\eta>0$. If there are several clusters, their representative distances exceed every fixed positive power of $\delta_n$ eventually.
+
+Choose a representative $d_*$ in each cluster and put $u_i=d_{i,n}-d_*$. For each $j$ replace that cluster's coefficients by
+\begin{equation}\label{eq:merge}
+ C_{*,j}=\sum_{i\text{ in cluster}} A_{ij,n}(z)
+ \sum_{r=0}^N\frac{(-u_i\cdot z)^r}{r!}\quad\text{in }S .
+\end{equation}
+This is Taylor expansion of translation around $d_*$. On every fixed test function the error is $O(\delta_n^{\eta(N+1)})$, by smooth dependence of a distribution paired with translated tests. The same error bound holds for the finitely many evaluations and derivatives in \eqref{eq:wronskian}, using the analytic exponential series at the fixed points. For a singleton the replacement is exact.
+
+Choose $C$ at least as large as every exponent in \eqref{eq:wronskian} for cluster sizes at most $m$, and then fix $N$ with $\eta(N+1)>C+2$. In a cluster containing a coefficient of norm one the corresponding merged coefficient has norm at least $c_N\delta_n^C$. Indeed the tests are bounded linear functionals on the fixed degree space after truncation, and in the quotient case depend only on the residue class. Divide the merged equation by the maximum new norm. Its error is $O(\delta_n^2)$ on each test, hence smaller than every power of the new least separation if more than one representative remains. For a single representative it tends to zero. The degrees are still uniformly bounded, now by $L+N$. This contradicts induction.
+\end{proof}
+
+\begin{corollary}\label{cor:torsion}
+Suppose $h_i$ are germs with $\sum_i\tau_{d_{i,n}} h_i=0$ on a fixed neighborhood, where the shifts are as in Lemma~\ref{lem:indep}. Then the $h_i$ are killed by a common nonzero polynomial in $D$ which, in two dimensions, can be chosen to be a product of affine linear factors over $\C$.
+\end{corollary}
+\begin{proof}
+For the $R$-module generated by the germs, take a basis from the list after tensoring with $\Frac(R)$. If it is nonempty, multiplication by a common nonzero denominator, enlarged to kill any torsion in the finitely many identities, expresses every germ as a polynomial combination of the basis after that multiplication. Applying this denominator to the equation contradicts Lemma~\ref{lem:indep}, since the basis elements themselves have nonzero coefficients. Thus a common annihilator exists.
+
+Let $Q$ be such an annihilator. If $H$ is a nonlinear irreducible factor, replace the germs by $(Q/H)(D)h_i$, killed by $H(D)$. Over $S=R/(H)$ the same argument gives a common annihilator represented by $J$ coprime to $H$ in the sense of having no common factor. The quotient $R/(H,J)$ has finite dimension, since the two plane curves have finite intersection. In particular some nonzero univariate polynomial in $z_1$ belongs to $(H,J)$. Replacing this occurrence of $H$ in $Q$ by that polynomial still annihilates the original list. Repeat until all factors are affine linear.
+\end{proof}
+
+We also record a one-dimensional consequence with variable coefficients. If a finite list of germs $u_j$ on a line satisfies
+\[
+ \sum_i \tau_{a_{i,n}}\sum_j c_{ij,n}u_j=0
+\]
+on a fixed interval for distinct shifts tending to zero, then for large $n$ every unshifted inner sum is killed by a \emph{fixed} nonzero ordinary differential operator with constant coefficients. Indeed, clear denominators in a free basis as above. Lemma~\ref{lem:indep} forces each grouped polynomial coefficient to vanish. This argument works simultaneously on a smaller interval and survives limits of the scalar coefficients.

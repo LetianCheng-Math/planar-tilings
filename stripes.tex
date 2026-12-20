@@ -1,0 +1,60 @@
+\section{When neighboring tiles can move}\label{sec:stripe}
+Consider tilings $A_n\to A$ by a fixed finite list of bounded measurable sets of positive measure. Match the labeled centers on growing balls. By a diagonal subsequence we may suppose for each pair that the two displacements are eventually equal or eventually different. Eventual equality defines classes. On any fixed ball the indicators $h_i$ of the portions covered by the classes satisfy, for all sufficiently large $n$,
+\begin{equation}\label{eq:motion}
+ \sum_i h_i=1,\qquad \sum_i\tau_{d_{i,n}} h_i=1.
+\end{equation}
+Only finitely many classes enter, using a larger ball to allow for tile diameters and the small displacements. For each class use the displacement of a fixed representative. On any finite list these displacements are eventually distinct. Take a slightly larger ball whenever differentiating or shifting a local equality.
+
+\begin{lemma}\label{lem:oned}
+On the line there is just one class. For any fixed finite list of prototiles the set of all differences of centers in all line tilings is locally finite.
+\end{lemma}
+\begin{proof}
+Differentiate the second equality in \eqref{eq:motion}. Corollary~\ref{cor:torsion} implies that each indicator locally solves a nonzero constant-coefficient ordinary differential equation. It is smooth, hence constant almost everywhere on the connected line. For the last assertion a sequence of distinct bounded differences, pointed at the first centers, would give by extraction two centers with eventually different displacements. This also works for coincident centers with distinct labels.
+\end{proof}
+
+\begin{proposition}\label{prop:motion}
+In the plane, if there is more than one class, the class regions are parallel strips $U_i\times\R$ in suitable orthogonal coordinates. For any fixed pair of centers their displacements have eventually identical horizontal components.
+\end{proposition}
+
+\subsection{The form of a local solution}
+Work near any point. As before apply one derivative to \eqref{eq:motion} and include that derivative among the factors of a common annihilator. Write $h$ for the vector of the indicators. After shrinking the neighborhood,
+\begin{equation}\label{eq:ridge}
+ h(z)=H_0(z)+\sum_\nu H_\nu(z),\qquad
+ H_\nu(s,t)=\sum_{j=1}^{m_\nu} b_{\nu j}(t)\,g_{\nu j}(s).
+\end{equation}
+Here $H_0$ is smooth. The directions $\nu$ are pairwise nonparallel, $(s,t)$ are orthogonal coordinates normal and tangential to $\nu$, and $b_{\nu j}$ form a basis of solutions of an ordinary constant-coefficient equation $L_\nu(\partial_t)b=0$. In particular they are exponential polynomials. The $g_{\nu j}$ are locally bounded vector functions.
+
+To verify this form, group the factors with real derivative direction into the $L_\nu$. Each remaining complex linear factor has elliptic principal part, so $\prod_\nu L_\nu h$ is smooth by constant-coefficient elliptic regularity. A smooth local particular solution is obtained by successively integrating first-order equations along the real directions. The remainder is killed by the product of the $L_\nu$. The kernel of one factor group has the displayed form with distribution coefficients, by the one-dimensional distributional ODE, or repeated integration after removing an exponential. To split a product, apply all groups but one to obtain a member of that one's kernel. On this kernel each other first-order factor acts on the coefficient vector by $a\partial_s+M$ with $a\ne0$ and $M$ constant. This is locally solvable by integration. Subtract the resulting member of the kernel and induct on the remaining product. Finally integrate \eqref{eq:ridge} in $t$ against smooth compactly supported tests dual to the $b_{\nu j}$ on an interior interval. Every other direction gives a smooth contribution in $s$, by an invertible change of variable under the pairing. Thus the coefficient vectors are locally bounded. This averaging argument also shows that a smooth sum on an open set forces each individual contribution to be smooth there.
+
+\subsection{Traces of changes of label}
+On a small rectangle in a chosen direction consider the essential cluster set of its combined coefficient vector $g_\nu=(g_{\nu j})_j$ at $s_0$. This is the intersection of the closed essential ranges on shrinking intervals. It is compact and nonempty. Representatives can be restricted to a full-measure set, for example Lebesgue points satisfying the slice identities, whose sequential limits give exactly these clusters. All other terms of \eqref{eq:ridge} depend continuously on $s$ as $L^1$ functions of $t$ on interior intervals, by continuity of translation in $L^1$.
+
+Thus two different cluster values give two limits of the slices of $h$ whose difference is an analytic function of $t$, nonzero by linear independence. Each limit takes values in the finite set of unit coordinate vectors almost everywhere. The difference is consequently a nonzero constant $e_a-e_b$, so the two traces themselves are identically $e_a$ and $e_b$. We will only use pairs of distinct traces. There could at this stage be more than two.
+
+Call $s=s_0$ a singular line in the chart when the cluster set is not a singleton. Along this line any pair of different traces persists on every smaller tangential interval. For a fixed direction these transverse locations are relatively closed. Indeed, along a sequence of such locations tending to an interior point, pass to a fixed trace pair and take limits of the bounded coefficients. The difference of the two limits still represents the same nonzero constant. Where all the cluster sets are singletons, $h$ has a continuous representative locally and is locally constant. These assertions also hold on rectangles compactly contained in the original chart.
+
+We next show that for any such trace pair
+\begin{equation}\label{eq:normal}
+ (d_{a,n}-d_{b,n})\cdot n_\nu=0\quad\text{eventually},
+\end{equation}
+where $n_\nu$ is the unit normal. Write the full annihilator as $L_\nu M_\nu$, including in $M_\nu$ every elliptic factor and all other real directions. The smooth term $H_0$ is killed by the full product. Apply $M_\nu$ to the second identity in \eqref{eq:motion}, and also apply $\partial_s$ to remove constants. For each label $i$ the function $K_i=\partial_s M_\nu h_i$ lies in the kernel of $L_\nu$. Its coefficient vector in the $t$ basis consists of distributions in $s$. Tangential translation acts on this vector by a matrix tending to the identity. Group the translated $K_i$ by equal normal displacement, passing to a fixed grouping on any subsequence where \eqref{eq:normal} fails. For each coefficient in the $t$ basis we have exactly the variable-coefficient one-dimensional relation following Corollary~\ref{cor:torsion}. It follows on taking limits that $\sum_{i\in G}K_i$ is smooth near the point for each group $G$.
+
+The coefficient of the highest normal derivative in $\partial_s M_\nu$ is a nonzero constant. On the $\nu$ summand this gives an ordinary differential system with invertible leading matrix. The other directions are killed, and $H_0$ contributes smoothly. Thus the $\nu$ coefficients of $\sum_{i\in G}h_i$ are smooth. Its two traces agree for every group, impossible if $a,b$ are in different groups. This proves \eqref{eq:normal}.
+
+\subsection{Crossings}
+We give the details because the singular lines need not form a locally finite family. If distinct parallel singular lines $s=s_l$ approach $s=0$ in a chart, choose on each a pure trace. For a coordinate $h_i$ put $V=h_i-H_{\nu,i}$, subtracting the contribution in this direction. The function $s\mapsto V(s,\cdot)$ is smooth as a distribution in $t$, since the remaining directions are transverse. At every $s_l$ it belongs to the fixed finite-dimensional span of $1$ and the $b_{\nu j}$. Consequently
+\[
+ \partial_s^r [\partial_t L_\nu(\partial_t)V](0,\cdot)=0
+ \quad(r=0,1,\ldots).
+\]
+Indeed pair with any test in $t$ and use the ordinary Taylor formula at an accumulation of zeros. Since $L_\nu H_{\nu,i}=0$, these zero jets apply to $\partial_t L_\nu h_i$ as well.
+
+For a transverse direction $\mu$, apply the other factors of the full annihilator except $L_\mu$ and $L_\nu$ to these zero jets. The distribution $W=\partial_t M_\mu h_i$ still has all jets zero there. It solves $L_\mu W=0$. Since $\mu$ is transverse to the line $s=0$, the ordinary equation in direction $\mu$ with zero Cauchy data implies $W=0$ near the point. For distributions this follows by using a linear coordinate constant along $\mu$ as the new transverse variable, keeping $s$ as time. Changing variables replaces jets by linear combinations of their tangential derivatives. The exponential-polynomial representation in time then has zero coefficients. The operator $\partial_t M_\mu$ has nonzero highest derivative coefficient normal to $\mu$. The ordinary system argument just used shows the $\mu$ contribution is smooth there. This holds for every transverse direction. Hence no other singular direction crosses an accumulation of parallel singular lines.
+
+At a crossing with no such accumulation there are only finitely many lines through the point in a sufficiently small disk, with no other lines. On the open sectors the labels are constant. Across the two halves of any one line the oriented difference from one fixed side to the other is the same nonzero vector. Indeed the transverse terms are continuous in slice $L^1$, and the two side limits of the sector labels determine the traces and therefore their constant difference. The sum of the labels at antipodal points of the circle is consequently constant as the pair traverses the sectors. A sum of two unit coordinate vectors determines the unordered pair. All sectors thus use the same two labels. Equation~\eqref{eq:normal} in two independent directions would make their displacements identical, a contradiction.
+
+It follows locally that every singular point lies on a single direction of parallel singular lines. More explicitly, within a chart the singular set is exactly the union of those lines. Outside it the function is locally constant, and on it two distinct traces prevent local constancy. At a singular point any other direction absent there is absent on a smaller rectangle by closedness and finiteness of the directions. A singular line segment therefore extends along its entire affine line. At a finite endpoint the closed singular set has a chart with locally parallel lines. To identify the direction in this chart, we use the following intrinsic observation.
+
+In a chart with just one singular direction, the remaining contributions have continuous representatives, since their coefficients have singleton cluster sets. Almost every slice parallel to the singular direction has a continuous representative in its tangential variable. Being label-valued, it is constant. Hence $h$ there is a function only of $s$. If two such charts overlap at a singular point with different directions, both directional derivatives vanish on the overlap, contradicting singularity. Apply this to an incoming segment at any of its points already inside the endpoint chart. The directions agree, proving continuation even for dense singular sets. Complete singular lines must be parallel since crossings were excluded. At regular points the tangential derivative is also zero, proving global invariance in the common direction. If there are no singular points the partition is constant.
+
+Finally, in the resulting coordinates \eqref{eq:motion} becomes a one-dimensional identity for the translated transverse indicators $1_{U_i}$ on every fixed interval. There are only finitely many occurring labels there. If two normal displacements differ along a subsequence, fix all eventual equality groups of normal displacements by diagonal extraction. The one-dimensional argument of Lemma~\ref{lem:oned} makes every group indicator constant on the entire line, a contradiction. This proves Proposition~\ref{prop:motion}.

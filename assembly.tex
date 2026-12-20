@@ -1,0 +1,36 @@
+\section{Periodic replacements and a common period}\label{sec:finish}
+\subsection{Repeating one family}
+We use the following elementary strip construction, as in \cite[Section 3]{Chen}. Let a nonempty FLC set $D$ have a period $v$, and suppose $F*\mu_D$ is the indicator of a region $Z$ with a lattice of periods. In coordinates $(x,y)$ making $v=(0,1)$, suppose there are two centers with identical pointed patches on radius $10H$ and difference $(L,s)$ with $L>4H$ a transverse period up to the indicated vertical displacement, i.e. $(L,s)$ preserves $Z$. Here $H>1$ bounds the tile in the max norm in these coordinates. Around each center the matching extends to the entire vertical strip of horizontal radius $2H$, by the period $(0,1)$. Restrict the centers to the half-open vertical strip between the two centers' first coordinates and repeat by $(L,s)$. This preserves the tiling identity in the interior and across each seam by the strip agreement. It gives a doubly periodic replacement on $Z$.
+
+There are two ways we use this construction.
+\begin{enumerate}
+\item If $D$ is contained in finitely many translates of a lattice $L_0$ preserving $Z$, and $v\in L_0$, choose the centers in one coset with the same patch and far apart transversely. Such centers exist if $Z$ is nonnull and doubly periodic, since $D$ is then relatively dense, with finitely many pointed patches. The two new periods span a finite-index sublattice of $L_0$.
+\item If $Z=Y$ is the entire target of Section~\ref{sec:flc} and $D=A$ already has a period $v\in G$, choose two far-separated matching centers anywhere in case (i). In case (ii), use in addition the same first coordinate modulo $p$ in the original coordinates, a finite choice. The difference then belongs to $G$ and preserves $Y$. The two new periods belong to $G$.
+\end{enumerate}
+
+\subsection{From the limit back to the given tiling}
+If $r=1$ in \eqref{eq:diff}, the original piece has a period and we can use the second construction. If $r\ge2$, Lemma~\ref{lem:phases} and Proposition~\ref{prop:no-triangle} give a limit that is a disjoint union of finitely many periodic sets of centers. Assign each occupied $qL$ residue to one of its available directions, putting constant residues in any direction. In lattice coordinates let the resulting sets be $D_i$, with periods $qw_i$. The limit is FLC since it lies in the same finite collection of cosets. It is obtained by shifts in $G$. Minimality under $G$ gives a sequence of translates of this limit tending back to the original $A$. Extracting a simultaneous limit of all the marked pieces proves weak periodicity of $A$. The fixed periods persist, empty pieces may be dropped, and the common separation ensures that different pieces remain disjoint.
+
+For the replacement work with the limit. Set $Z_i$ equal to the region tiled by $D_i$. These regions are disjoint and sum in indicators to $\ind_Y$. Each $\ind_{Z_i}$ has period $qw_i$. It also satisfies
+\[
+ \prod_{j\ne i}\Delta_{qw_j}\ind_{Z_i}=0,
+\]
+by applying the product to the sum, since the target is $L$-periodic and $r\ge2$. Choose a finite-index sublattice $L_0$ of $qL$ contained in every $\Z qw_i+\Z qw_j$ for $i\ne j$. For $u\in L_0$, the operator $\Delta_u$ acting on $qw_i$-periodic functions is divisible, on that space, by $\Delta_{qw_j}$ for every $j\ne i$. Thus $\Delta_u^{r-1}\ind_{Z_i}=0$. Boundedness implies invariance by $u$. Enlarge the period $qw_i$ of $D_i$ by a positive integer multiple to put it in $L_0$. The first strip construction applies to every nonempty $D_i$, as each lies in finitely many cosets of $L_0$. Taking the intersection of finitely many finite-index sublattices gives one doubly periodic replacement on $Y$, with periods in $G$.
+
+\subsection{Joining the regions}
+This proves Theorem~\ref{thm:main} in the FLC case. Otherwise use Proposition~\ref{prop:structure}. For the given minimal tiling there are finitely many infinite components, each now proved weakly periodic. All singleton components together form a vertically periodic piece by Lemma~\ref{lem:oneside}. Thus the given tiling is weakly periodic.
+
+Replace each infinite component as just proved. Its period lattice lies in $p\Z\times\R$, so it contains a nonzero vertical vector. Indeed two independent vectors with commensurable first coordinates have a nonzero integral combination with first coordinate zero. For every orbit of singleton components repeat a representative column horizontally by the period of the projection. This tiles precisely the union of the corresponding strips and gives one doubly periodic piece with a vertical period for each of finitely many orbits.
+
+We now have finitely many doubly periodic tilings of regions $U_j\times\R$. Let $T_j>0$ be a vertical period of the $j$th, and let $n_j$ be the integer counting measure of columns with multiplicities in $0\le y<T_j$. This measure is periodic in $x$ with a positive period that is an integer multiple of a common base step, because the period lattices have horizontal projections in the original projection grid's period group. More explicitly, choose the same initial period of $B$ in constructing all component periods by taking multiples of it. Integrating the tiling identity in $y$ over one vertical period gives
+\[
+ f*n_j=T_j\ind_{U_j}.
+\]
+On a horizontal circle of common period, periodize $f$ and take $n_j$ on that circle. For any two pieces, commutativity of convolution gives
+\[
+ T_i(\ind_{U_i}*n_j)=T_j(\ind_{U_j}*n_i).
+\]
+The functions in parentheses are nonnegative and integer-valued with positive integrals. Hence $T_i/T_j$ is rational. All pieces have a common nonzero vertical period. Each of their period lattices has a compact fundamental domain containing only finitely many centers. Decomposing into lattice translates, with the common period retained by the lattices, proves part 2 of Theorem~\ref{thm:main}.\hfill$\square$
+
+\subsection{Scope}
+The proof produces a common vertical period and commensurable horizontal projections of the period lattices. It does not force the vertical displacements accompanying a horizontal period to agree modulo a common vertical period. The argument therefore leaves open full periodicity for general measurable tiles. The replacement in part 2 is an existence assertion and need not belong to the original hull.

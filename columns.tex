@@ -1,0 +1,93 @@
+\section{Integer relations from finite lists}\label{sec:cuts}
+Here and below a polynomial in translations is identified with a finitely supported measure. We need a common integer relation for the columns even before the projection is known to be periodic.
+
+\begin{lemma}\label{lem:cut}
+For any fixed finite list of bounded measurable prototiles of positive measure on the line there are finitely supported integer measures $P_j\ne0$, one per label, such that every tiling by this list satisfies
+\[
+ \sum_j P_j*\mu_{A_j}=0 ,
+\]
+where $A_j$ denotes the centers carrying label $j$. For one planar prototile with an FLC tiling there is a nonzero finitely supported integer measure annihilating its counting measure.
+\end{lemma}
+\begin{proof}
+We detail the auxiliary partition argument of \cite[Section 2]{Chen}, allowing several labels. For the line use Lemma~\ref{lem:oned} for the whole collection of tilings. In the plane use the given FLC tiling. Choose a half-open box $K=[-R,R)^k$, $k=1,2$, whose translates at the centers cover space. Assign each point to the first covering center in lexicographic order, breaking ties by label. The part assigned to $a$, recentered at zero, is a finite union $C_p$ of half-open boxes determined by a bounded labeled patch $p$ at $a$. Enlarge the patch to record every tile meeting $K+a$. There are finitely many patch types. With $F_j$ the tile indicators and $\ell(b)$ the label at $b$, take the finite list of fragments
+\[
+ U_{p,e,j}=\ind_{C_p}\,\tau_e F_j
+\]
+for each occurrence $(e,j)$ in patch $p$. They sum within a cell to $\ind_{C_p}$. For each actual labeled tile at $b$ they satisfy the other finite identity
+\[
+ F_{\ell(b)}=\sum_a \tau_{a-b}U_{p(a),b-a,\ell(b)},
+\]
+using just the cells whose patches contain that tile. Labeled occurrences are counted separately.
+
+Let $\mathcal R=\Q[\R^k]$ be the group ring of finite point measures and $\mathcal K$ its fraction field. The lexicographically last term shows $\mathcal R$ is a domain. Compactly supported integrable functions form a torsion-free module over it, since a nonzero exponential polynomial has dense nonzero set and Fourier transforms are continuous. We may therefore work in the localization over $\mathcal K$. On the span of the cells use the $\mathcal K$-linear functional sending $\ind_{C_p}$ to $\mathcal D\ind_{C_p}$ where $\mathcal D=\partial_1\cdots\partial_k$. These derivatives are finite integer point measures. The map is well-defined and injective on the cell span, by clearing denominators and using that $\mathcal D$ commutes with translations and is injective on compactly supported functions by Fourier transformation.
+
+Extend the functional to the span including all fragments and tiles, requiring nonzero value on each $F_j$. These finitely many conditions avoid proper affine hyperplanes over an infinite field, or hold already on the cell span. Multiply by a common denominator $H\ne0$ to obtain finite integer measures $V_{p,e,j}$ on the fragments and $P_j$ on the tiles. The cell images are $H*\mathcal D\ind_{C_p}$. Translate the second finite identity back to $b$ after applying the map. Summing over occurrences and grouping by cells gives
+\[
+ \sum_j P_j*\mu_{A_j}
+   =\sum_a \tau_a\sum_{e,j} V_{p(a),e,j}
+   =H*\mathcal D\left(\sum_a\tau_a \ind_{C_{p(a)}}\right)=0.
+\]
+All sums after applying the map are locally finite since the fragment images come from a finite list. The algebraic map was applied only to finite identities.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+If a nonempty simple counting measure $\mu$ is annihilated by a nonzero finitely supported integer measure, it is killed by a product of differences $\Delta_v=1-\tau_v$ with nonzero steps in the group of the original shifts.
+\end{lemma}
+\begin{proof}
+We recall the dilation argument \cite{GTdiscrete,Chen}. Translate the relation $\sum_{v\in E}c_v\tau_v\mu=0$ to include $0$ with nonzero coefficient. For a prime $q>\sum|c_v|$, taking the $q$th power of the operator and reducing modulo $q$ gives the same relation with every shift multiplied by $q$. The resulting coefficients at each point have absolute value below $q$, hence the identity is exact. Iterate, using unchanged coefficients. For $M$ the product of all primes up to $\sum|c_v|$, dilation by every $1+kM$ is valid for $k\ge0$. If $S$ advances this index $k$, apply $\prod_{v\ne0}(S-\tau_{Mv})$ to the dilated relations. Only the constant term survives, giving $c_0\prod_{v\ne0}\Delta_{Mv}\mu=0$.
+\end{proof}
+
+\subsection{Triangular systems of sections}
+Suppose the centers of a tiling project into the grid
+\[
+ G=\bigcup_{j=1}^r(\theta_j+p\Z),\qquad
+ 0\le\theta_1<\cdots<\theta_r<p.
+\]
+Write $\nu_{j,n}$ for the vertical counting measure at $\theta_j+np$, zero for any missing column. Put $a=\operatorname{ess\,inf} P$ and take $\eta$ less than the minimum grid gap. For each $i$ choose $s_i\in(0,\eta)$ with $f(a+s_i)>0$ so the section identities at all
+\[
+ x=\theta_i+np+a+s_i,\qquad n\in\Z,
+\]
+hold almost everywhere in the vertical variable. This is possible by Fubini and the definition of $a$. We may also avoid every null exceptional set from offsets outside the essential support. At these positions the list of nonnull sections is finite and independent of $n$. It includes the section from column $(i,n)$ as a possible type, even if that column is empty. Every earlier source has index $(j,n-k)$ with $k\ge0$ and $j<i$ when $k=0$.
+
+Apply Lemma~\ref{lem:cut} to that list for all $n$. With $S$ denoting the shift $(S\nu)_n=\nu_{n-1}$ we obtain
+\[
+ M(S)\nu=0,\qquad M\in\operatorname{Mat}_{r\times r}(\Z[\R][S]),
+\]
+where coefficients act by vertical translation. The constant matrix is lower triangular with nonzero diagonal entries, so the determinant is nonzero in the domain. The adjugate gives the same scalar relation for every column sequence. Consequently the full comb is annihilated by a nonzero integer polynomial in translations whose horizontal steps belong to $p\Z$. By Lemma~\ref{lem:product} this gives a product of differences with the same horizontal restriction.
+
+We shall also use this argument for a region $W\times\R$ with a periodic set of \emph{occupied} columns equal to $G$. All the chosen sections tile the vertical line, since $P+b$ lies in $W$ for each occupied $b$, modulo null sets. The countable choices above can avoid the exceptional sets.
+
+For a positive projected average $\rho$ supported on a subset of $G$ with $f*\rho=1$, put $w_{j,n}=\rho(\{\theta_j+np\})$. Evaluating this equation instead, at generic sections chosen as above, gives $M_f(S)w=\mathbf 1$ with real entries formed from the section lengths, again with triangular constant matrix and strictly positive diagonal. The scalar polynomial
+\begin{equation}\label{eq:rec}
+ (1-S)\det M_f(S)
+\end{equation}
+annihilates all the weight sequences, and has nonzero constant coefficient.
+
+\section{Periodicity of the projection}\label{sec:periodproj}
+The next argument prevents the loss of a column in a limit from splitting a connected family into falsely independent parts.
+
+\begin{lemma}\label{lem:vertical}
+Fix nonzero real $t_1,\ldots,t_l$. For translation-bounded signed integer point measures $\nu$ on the line with one common bound on total variation per unit interval and $\prod_{j=1}^l\Delta_{t_j}\nu=0$, the means $\lim_{R\to\infty}\nu([-R,R])/(2R)$ exist and belong to a fixed finite set.
+\end{lemma}
+\begin{proof}
+In each commensurability class replace the steps by a common positive multiple. Repeated identical factors reduce to one, since a bounded bilateral sequence killed by a power of the first difference is constant. Apply this to the translates tested against any fixed compactly supported smooth function, after applying the remaining factors. Call the remaining periods $t_j>0$ again, now pairwise incommensurable.
+
+We can write $\nu$ as a sum of periodic signed measures with these periods. To verify this, let $E_j$ average translates by integer multiples of $t_j$ with a translation-invariant mean on $\Z$. Testing against compactly supported functions gives a locally finite measure by the uniform translation bound. The operator commutes with every translation and produces a $t_j$-periodic measure. Expand $(1-E_1)\cdots(1-E_l)\nu=0$. The equality follows by iterated averaging of the vanishing products with steps $n_j t_j$. Each term with two or more averages is invariant under two incommensurable periods and is a multiple of Lebesgue measure. Taking atomic parts yields
+\[
+ \nu=\sum_j \lambda_j,\qquad \lambda_j=(E_j\nu)_{\rm at}.
+\]
+Each $\lambda_j$ has summable atom weights per period. Applying all other differences to it produces an integer point measure, since they kill the other summands. Reduce the weights on $\R/t_j\Z$ modulo one. They vanish at infinity in the discrete sense that for each $\eps>0$ only finitely many have distance at least $\eps$ from zero. This property persists under finite differences. A function with this property invariant under an irrational rotation vanishes everywhere. Removing the other differences one at a time therefore gives zero modulo one. This proves integrality of $\lambda_j$. Its total variation per period is bounded uniformly by the original translation bound and the period, using continuous tests on a slightly enlarged interval. Thus each mean is a bounded integer divided by $t_j$, and the assertion follows. An empty product forces $\nu=0$.
+\end{proof}
+
+Take the tiling supplied by Proposition~\ref{prop:grid} and then any vertical-minimal limit, still in the same planar minimal hull. Its projected weights $w$ exist along a subsequence and are positive at every occupied column. Use the difference product obtained from the column system before \eqref{eq:rec}. Apply only the factors with nonzero horizontal component to the planar measure. At each grid location the resulting signed vertical measure satisfies Lemma~\ref{lem:vertical} by the remaining factors. The uniform variation bound holds by separation and finiteness of the product. Vertical translation by a fixed amount leaves the limiting normalized counts unchanged. It follows that every sequence
+\[
+ d_j=\prod_{v:\,v_x\ne0}(1-S^{v_x/p})w_j
+\]
+takes values in a finite set. It also satisfies \eqref{eq:rec}. A finite-valued bilateral sequence satisfying a nonzero constant-coefficient recurrence is periodic, since sufficiently long blocks determine both neighbors. Each bounded $w_j$ is itself periodic. Indeed after including the period difference for $d_j$, all factors annihilating $w_j$ are differences with integer steps. Replacing the steps by a common multiple and using boundedness removes the repeated factor. This proves periodicity of the occupied projection $B$, including its holes.
+
+\subsection{Persistence and the overlap components}
+Fix the tiling $A$ just obtained, and enlarge $p$ so that $B$ is exactly a union of $p\Z$-cosets. Any limit of translates of $A$ projects into $B+t$ for a limit $t$ of the transverse translation modulo $p$. Pass inside that limit to a vertical-minimal member. The same proof gives a periodic projection $B'\subset B+t$ with period an integer multiple of $p$. By minimality of the planar hull, $A$ in turn is a limit of translates of that member, so $B$ is contained in a translate of $B'$. Counts per common period force equality in the first inclusion. The intervening limit already has the full projection $B+t$. In particular limits of translates by $p\Z\times\R$ never lose a column.
+
+Translation by $p$ acts on the components of the overlap graph of Proposition~\ref{prop:structure}. A component meeting each residue at most once is finite. Any other component is invariant under some positive multiple of $p$, and is a finite union of progressions. There are only finitely many infinite components since each such orbit contains finitely many components and there are finitely many vertex orbits. Each finite component is a singleton by Lemma~\ref{lem:oneside}, applied to its own region. Their columns share a vertical period by that lemma.
+
+For an infinite component $C$, suppose distinct bounded center differences occur above it. Recenter the first column of the pairs by multiples of a period of $C$ divisible by $p$, and the first height by arbitrary vertical translations. Extract a limit with both marked columns fixed and all columns present. On each fixed patch there are eventually no horizontal displacements at all. Since the marked pairs have distinct differences, Proposition~\ref{prop:motion} gives a nontrivial strip partition. The strip direction must be vertical, since a nonzero vertical displacement difference has to be tangent to the strips. Two tiles above the same column, or above columns joined by an edge, have to belong to the same class, because different class strips have disjoint transverse regions. The finite path joining the two marked columns survives in the limit. This contradicts their different displacements. Thus each infinite component of centers is FLC. This proves Proposition~\ref{prop:structure}, since the original minimal tiling is among the translates and limits just considered.
