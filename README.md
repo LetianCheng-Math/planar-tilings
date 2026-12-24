@@ -26,7 +26,9 @@ Sections 11–14 give additional results in the revised draft. If there is no fu
 
 **Addendum, 24 December 2026.** [Two periods on grids below 60](GRID.md) adds the orders 30, 36 and 42 to Theorem 18. It gives a quotient reduction at arbitrary orders and two further criteria for orders of the form p²q². The first order outside the combined numerical and prime-factor criteria is **60**. No general upper bound on the order is known here.
 
-The addendum is separate from the 28-page PDF. Run [the exact checker](grid_extension.py) with `python grid_extension.py` to reproduce the [finite search](grid_run.txt). Its arithmetic uses integers throughout. The reduction to the finite problem and the two terminal cases require the written arguments.
+**Second addendum, 24 December 2026.** [Three distinct primes and two prime squares](SYMBOLIC.md) proposes full periodicity for **pqr** and **p²q²** with distinct primes of arbitrary size. In particular the combined arguments now cover every effective order with at most three prime factors counted with multiplicity. The first order outside the criteria is still 60.
+
+Both addenda are separate from the 28-page PDF. The first [integer checker](grid_extension.py) reproduces the [original finite search](grid_run.txt). The second addendum compresses each digit into at most three classes. Run `python three_primes.py` and `python two_squares.py` for the [three-prime](three_primes.py) and [two-square](two_squares.py) searches. The written arguments justify the compression, resolve the terminal cases and explain the passage back to the plane.
 
 ## Reading the proof
 
