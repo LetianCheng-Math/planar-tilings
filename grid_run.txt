@@ -1,0 +1,16 @@
+order 2 linear tests 0 retained at cap 0 case A 0 case B 0 passed
+order 3 linear tests 0 retained at cap 0 case A 0 case B 0 passed
+order 4 linear tests 0 retained at cap 0 case A 0 case B 0 passed
+order 5 linear tests 0 retained at cap 0 case A 0 case B 0 passed
+order 6 linear tests 9 retained at cap 0 case A 0 case B 0 passed
+order 7 linear tests 0 retained at cap 0 case A 0 case B 0 passed
+order 9 linear tests 0 retained at cap 0 case A 0 case B 0 passed
+order 10 linear tests 9 retained at cap 0 case A 0 case B 0 passed
+order 12 linear tests 255 retained at cap 0 case A 0 case B 0 passed
+order 14 linear tests 9 retained at cap 0 case A 0 case B 0 passed
+order 15 linear tests 9 retained at cap 0 case A 0 case B 0 passed
+order 18 linear tests 189 retained at cap 0 case A 0 case B 0 passed
+order 21 linear tests 9 retained at cap 0 case A 0 case B 0 passed
+order 30 linear tests 13125 retained at cap 79 case A 0 case B 0 passed
+order 36 linear tests 66698 retained at cap 202 case A 29 case B 3 passed
+order 42 linear tests 37259 retained at cap 41 case A 0 case B 0 passed
